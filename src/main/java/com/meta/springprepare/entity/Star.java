@@ -1,8 +1,10 @@
 package com.meta.springprepare.entity;
 
 import lombok.Getter;
+import lombok.Setter;
 
 @Getter
+@Setter
 public class Star {
     String name;
     int age;

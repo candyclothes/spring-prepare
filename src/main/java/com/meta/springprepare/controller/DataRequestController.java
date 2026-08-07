@@ -1,11 +1,8 @@
 package com.meta.springprepare.controller;
 
-import lombok.extern.flogger.Flogger;
+import com.meta.springprepare.entity.Star;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("hello/requset")
@@ -23,4 +20,9 @@ public class DataRequestController {
         return String.format("Hello, @PathVariable. <br> name = %s, age = %d", name, age);
     }
 
+    @GetMapping("form/param/model")
+    @ResponseBody
+    public String helloRequestParam(@ModelAttribute Star star) {
+        return String.format("Hello, @ModelAttribute. <br> name = %s, age = %d", star.getName(), star.getAge());
+    }
 }
