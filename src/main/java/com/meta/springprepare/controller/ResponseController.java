@@ -1,4 +1,4 @@
-package com.meta.springmvc.controller;
+package com.meta.springprepare.controller;
 
 import com.meta.springprepare.entity.Star;
 import org.springframework.stereotype.Controller;

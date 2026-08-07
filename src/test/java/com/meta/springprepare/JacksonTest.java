@@ -1,5 +1,6 @@
-package com.meta.springmvc;
+package com.meta.springprepare;
 
+import com.meta.springprepare.entity.Star;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.ObjectMapper;
@@ -24,8 +25,8 @@ public class JacksonTest {
         String json = "{\"name\":\"Meta\",\"age\":95}";
 
         ObjectMapper objectMapper = new ObjectMapper();
-        Star = objectMapper.readValue(json, Star.class);
+        Star Star = objectMapper.readValue(json, Star.class);
 
-        System.out.println(star.getName());
+        System.out.println(Star.getName());
     }
 }
