@@ -5,24 +5,40 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequestMapping("hello/requset")
+@RequestMapping("hello/request")
 public class DataRequestController {
     @GetMapping("form/html")
     public String helloForm() {
             return "hello-request-form";
     }
 
+    // PathVariable 방식의 URL 데이터 사용 방법
+    // http://localhost:8080/hello/request/star/meta/age/22
     @GetMapping("star/{name}/age/{age}")
-    @ResponseBody
+    @ResponseBody   //localhost:8080/api/boards/{board_id}/articles/{article_id}
     public String helloRequestPath(
             @PathVariable String name,
             @PathVariable int age) {
         return String.format("Hello, @PathVariable. <br> name = %s, age = %d", name, age);
     }
 
-    @GetMapping("form/param/model")
+    // QueryString 방식의 URL 데이터 사용 방법
+    // http://localhost:8080/hello/request/form/param?name=Hello&age=11
+    @GetMapping("form/param")
     @ResponseBody
-    public String helloRequestParam(@ModelAttribute Star star) {
-        return String.format("Hello, @ModelAttribute. <br> name = %s, age = %d", star.getName(), star.getAge());
+    public String helloRequestParam(
+            @RequestParam String name,
+            @RequestParam int age) {
+        return String.format("Hello, @RequestParam. <br> name = %s, age = %d", name, age);
     }
+
+    //QueryString 방식 POST 요청 사용 방법
+    @PostMapping("form/param")
+    @ResponseBody
+    public  String helloPostRequestParam(
+            @RequestParam String name,
+            @RequestParam int age) {
+        return String.format("Hello, @RequsetParam, <br> name = %s, age = %d", name, age);
+    }
+
 }
