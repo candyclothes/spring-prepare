@@ -41,4 +41,24 @@ public class DataRequestController {
         return String.format("Hello, @RequsetParam, <br> name = %s, age = %d", name, age);
     }
 
+    //Model을 활용한 POST 요청 사용 방법
+    @PostMapping("form/model")
+    @ResponseBody
+    public String helloRequestBodyForm(@ModelAttribute Star star) {
+        return  String.format("Hello, @RequestParam, <br> name=%s, age=%d", star.getName(), star.getAge());
+    }
+
+    //Model을 활용한 GET 요청 사용 방법
+    @GetMapping("form/param/model")
+    @ResponseBody
+    public String helloGetRequestBodyForm(@ModelAttribute Star star) {
+        return  String.format("Hello, @RequestParam, <br> name=%s, age=%d", star.getName(), star.getAge());
+    }
+
+    @PostMapping("form/json")
+    @ResponseBody
+    public String helloPostRequestJson(@RequestBody Star star) {
+        return  String.format("Hello, @RequestParam, <br> name=%s, age=%d", star.getName(), star.getAge());
+    }
+
 }
